@@ -18,6 +18,8 @@ struct PlayerStatsSnapshot
     std::atomic<double> mbps_send_rate{0};
     std::atomic<int64_t> pkt_snd_drop_total{0};
     std::atomic<int64_t> pkt_retrans_total{0};
+    std::atomic<uint64_t> byte_sent_total{0};
+    std::atomic<uint64_t> byte_retrans_total{0};
     // Set by the worker when it tears the player's socket down, so the
     // registry stops counting the player before the role itself is freed.
     std::atomic<bool> closed{false};
@@ -66,6 +68,8 @@ struct PlayerView
     double mbps_send_rate = 0;
     int64_t pkt_snd_drop_total = 0;
     int64_t pkt_retrans_total = 0;
+    uint64_t byte_sent_total = 0;
+    uint64_t byte_retrans_total = 0;
 };
 
 // The players currently attached to each stream. Before this registry

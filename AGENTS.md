@@ -60,6 +60,7 @@ ctest --test-dir build --output-on-failure
 | Publisher identity, media progress and rate expiry (HTTP and POST) | `CONFIGURATION.md` (HTTP stats), ledger C7, `tests/test_dualstack_publisher.cpp`, `tests/test_thread_races.cpp` |
 | End of a publisher's stream, and its replacement | `CONFIGURATION.md` (when a publisher disconnects), ledger C8, `tests/test_publisher_goodbye.cpp` |
 | SRT calls on a worker thread (accept, read, write): none may block | Ledger C9, `tests/test_worker_never_waits.cpp` |
+| Reader byte totals (fork exception C10): sample on the worker only | `CONFIGURATION.md` (HTTP stats), `tests/test_player_registry.cpp`, `tests/e2e/stats_snapshot.sh` |
 | Player kick, admission caps, log redaction and async logging | [Ledger Section E](docs/notes/upstream-hardfork-sls-ledger.md#section-e--fork-only-player-admission-and-logging); `CONFIGURATION.md`; `tests/e2e/player_admission.sh` |
 
 ## HARD RULES

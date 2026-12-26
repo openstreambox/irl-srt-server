@@ -619,8 +619,7 @@ int CSLSRole::get_statistics(SRT_TRACEBSTATS *currentStats, int clear)
     std::lock_guard<std::mutex> stats_lock(m_srt_stats_mutex);
     if (m_srt)
     {
-        m_srt->libsrt_get_statistics(currentStats, clear);
-        return SLS_OK;
+        return m_srt->libsrt_get_statistics(currentStats, clear);
     }
     return SLS_ERROR;
 }
@@ -1173,6 +1172,8 @@ void CSLSRole::sample_viewer_snd_drops()
         m_player_snapshot->mbps_send_rate.store(stats.mbpsSendRate, std::memory_order_relaxed);
         m_player_snapshot->pkt_snd_drop_total.store(stats.pktSndDropTotal, std::memory_order_relaxed);
         m_player_snapshot->pkt_retrans_total.store(stats.pktRetransTotal, std::memory_order_relaxed);
+        m_player_snapshot->byte_sent_total.store(stats.byteSentTotal, std::memory_order_relaxed);
+        m_player_snapshot->byte_retrans_total.store(stats.byteRetransTotal, std::memory_order_release);
     }
     int64_t delta = stats.pktSndDropTotal - m_snd_drops_reported;
     if (delta > 0)
